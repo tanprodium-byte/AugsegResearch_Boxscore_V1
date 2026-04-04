@@ -82,3 +82,19 @@ def cut_mix_label_adaptive(unlabeled_image, unlabeled_mask, unlabeled_logits,
     
     return unlabeled_image, unlabeled_mask, unlabeled_logits 
  
+
+def cut_mix_label_adaptive_boxscore_stage1(
+        unlabeled_image, unlabeled_mask, unlabeled_logits,
+        labeled_image, labeled_mask, lst_confidences,
+        unlabeled_entropy_map=None):
+    """
+    Step 1:
+    - Tạo nhánh riêng cho BoxScore stage 1
+    - CHƯA đổi logic
+    - unlabeled_entropy_map được truyền vào để chuẩn bị cho bước sau,
+      nhưng hiện tại chưa dùng
+    """
+    return cut_mix_label_adaptive(
+        unlabeled_image, unlabeled_mask, unlabeled_logits,
+        labeled_image, labeled_mask, lst_confidences
+    )

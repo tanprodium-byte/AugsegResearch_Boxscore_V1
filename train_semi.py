@@ -20,7 +20,10 @@ from augseg.utils.loss_helper import get_criterion
 from augseg.dataset.builder import get_loader
 from augseg.utils.lr_helper import get_optimizer, get_scheduler
 from augseg.utils.utils import load_state, AverageMeter, intersectionAndUnion
-from augseg.dataset.augs_ALIA import cut_mix_label_adaptive
+from augseg.dataset.augs_ALIA import (
+    cut_mix_label_adaptive,
+    cut_mix_label_adaptive_boxscore_stage1,
+)
 from augseg.utils.loss_helper import compute_unsupervised_loss_by_threshold
 
 # ---------------- Aa op mapping + strength normalize (0..1) ----------------
@@ -796,10 +799,11 @@ def train(
                 if do_log_now:
                     label_u_before = label_u_aug.clone()                    
 
-                if cfg["trainer"]["unsupervised"].get("use_cutmix_adaptive", False):                                    
-                    image_u_aug, label_u_aug, logits_u_aug = cut_mix_label_adaptive(
+                if cfg["trainer"]["unsupervised"].get("use_cutmix_boxscore_stage1", False):
+                    image_u_aug, label_u_aug, logits_u_aug = cut_mix_label_adaptive_boxscore_stage1(
                         image_u_aug, label_u_aug, logits_u_aug,
-                        image_l, label_l, confidence
+                        image_l, label_l, confidence,
+                        entropy
                     )
                 else:
                     image_u_aug, label_u_aug, logits_u_aug = cut_mix_label_adaptive(

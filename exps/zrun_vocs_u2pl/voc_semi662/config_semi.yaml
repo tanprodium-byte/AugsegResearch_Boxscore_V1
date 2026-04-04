@@ -55,6 +55,7 @@ trainer: # Required.
     use_cutmix: True
     use_cutmix_adaptive: True
     use_cutmix_trigger_prob: 1.0
+    use_cutmix_boxscore_stage1: True
 
 # # # # # # # # # # # # # # 
 # 3. output files, and loss
